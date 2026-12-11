@@ -36,13 +36,25 @@ CLIP_MIN_VERTICES = 256
 # Markers are drawn as outlines in the layer color with a transparent fill.
 # The hollow ICON_DIAMOND is drawn as an open shape in QGIS 3.40 and 4.0, so the
 # "full" icons are used with a transparent fill instead.
-ICONS = {
-    "circle": QgsRubberBand.IconType.ICON_CIRCLE,
-    "square": QgsRubberBand.IconType.ICON_FULL_BOX,
-    "diamond": QgsRubberBand.IconType.ICON_FULL_DIAMOND,
-    "cross": QgsRubberBand.IconType.ICON_CROSS,
-    "x": QgsRubberBand.IconType.ICON_X,
-}
+if hasattr(Qgis, "RubberBandIconType"):
+    # QGIS 4.4 moved QgsRubberBand.IconType to Qgis.RubberBandIconType. Its
+    # compatibility aliases for the old names are incomplete (ICON_FULL_BOX is
+    # missing), so the new enum is used directly.
+    ICONS = {
+        "circle": Qgis.RubberBandIconType.Circle,
+        "square": Qgis.RubberBandIconType.BoxFilled,
+        "diamond": Qgis.RubberBandIconType.DiamondFilled,
+        "cross": Qgis.RubberBandIconType.CrossPlus,
+        "x": Qgis.RubberBandIconType.CrossX,
+    }
+else:
+    ICONS = {
+        "circle": QgsRubberBand.IconType.ICON_CIRCLE,
+        "square": QgsRubberBand.IconType.ICON_FULL_BOX,
+        "diamond": QgsRubberBand.IconType.ICON_FULL_DIAMOND,
+        "cross": QgsRubberBand.IconType.ICON_CROSS,
+        "x": QgsRubberBand.IconType.ICON_X,
+    }
 MARKER_STROKE_WIDTH = 2
 
 LAYER_SIGNALS = (
